@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>One Month With You 🌙</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌙</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Jost:wght@200;300;400;500&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Noise overlay -->
+  <div class="noise"></div>
+
+  <!-- Aurora bg -->
+  <div class="aurora">
+    <div class="aurora__orb aurora__orb--1"></div>
+    <div class="aurora__orb aurora__orb--2"></div>
+    <div class="aurora__orb aurora__orb--3"></div>
+  </div>
+
+  <!-- Custom cursor -->
+  <div class="cursor" id="cursor">
+    <div class="cursor__inner"></div>
+    <div class="cursor__ring"></div>
+  </div>
+
+  <!-- Scroll progress line -->
+  <div class="scroll-bar" id="scrollBar"></div>
+
+  <!-- ═══════════ LOADER ═══════════ -->
+  <div class="loader" id="loader">
+    <div class="loader__content">
+      <p class="loader__eyebrow">Loading our story</p>
+      <div class="loader__title">
+        <span>N</span><span>&</span><span>Her</span>
+      </div>
+      <div class="loader__line"><div class="loader__fill" id="loaderFill"></div></div>
+      <p class="loader__num" id="loaderNum">0</p>
+    </div>
+  </div>
+
+  <!-- ═══════════ NAV ═══════════ -->
+  <nav class="nav" id="nav">
+    <a class="nav__logo" href="#hero">Nabeel <span>&</span> Aroob</a>
+    <ul class="nav__links">
+      <li><a href="#story">Story</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#reasons">Why Her</a></li>
+      <li><a href="#timeline">Moments</a></li>
+      <li><a href="#letter">Letter</a></li>
+    </ul>
+    <button class="nav__music" id="musicToggle" aria-label="Toggle music">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M9 18V5l12-2v13"/>
+        <circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+      </svg>
+    </button>
+  </nav>
+
+  <!-- ═══════════ HERO ═══════════ -->
+  <section class="hero" id="hero">
+    <div class="hero__bg-text" aria-hidden="true">ONE MONTH</div>
+
+    <div class="hero__content">
+      <p class="hero__eyebrow" data-reveal>Since <span id="heroDate">[ Your Date ]</span></p>
+
+      <h1 class="hero__title" data-reveal>
+        <span class="hero__title-line">We stopped</span>
+        <span class="hero__title-line hero__title-line--italic">pretending.</span>
+      </h1>
+
+      <p class="hero__sub" data-reveal>
+        A year of talking. One moment of truth.<br />And now — this.
+      </p>
+
+      <div class="hero__names" data-reveal>
+        <span class="hero__name">Nabeel</span>
+        <svg class="hero__heart" viewBox="0 0 40 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 34S2 22 2 11A9 9 0 0 1 20 6 9 9 0 0 1 38 11C38 22 20 34 20 34Z" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        <span class="hero__name">Aroob</span><!-- ← Replace "Her" with her name -->
+      </div>
+    </div>
+
+    <div class="hero__scroll" data-reveal>
+      <div class="hero__scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+
+    <!-- Floating particles canvas -->
+    <canvas class="hero__particles" id="particleCanvas"></canvas>
+  </section>
+
+  <!-- ═══════════ COUNTER STRIP ═══════════ -->
+  <div class="counter-strip" id="counterStrip">
+    <div class="counter-strip__inner">
+      <div class="counter-item">
+        <span class="counter-item__num" id="cntDays">30</span>
+        <span class="counter-item__label">Days of Us</span>
+      </div>
+      <div class="counter-item__sep">✦</div>
+      <div class="counter-item">
+        <span class="counter-item__num" id="cntHours">720</span>
+        <span class="counter-item__label">Hours Together</span>
+      </div>
+      <div class="counter-item__sep">✦</div>
+      <div class="counter-item">
+        <span class="counter-item__num">1+</span>
+        <span class="counter-item__label">Year of Friendship</span>
+      </div>
+      <div class="counter-item__sep">✦</div>
+      <div class="counter-item">
+        <span class="counter-item__num">∞</span>
+        <span class="counter-item__label">Reasons I Care</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ STORY ═══════════ -->
+  <section class="section story" id="story">
+    <div class="container">
+      <div class="section__label" data-reveal>Our Story</div>
+
+      <div class="story__layout">
+        <div class="story__left">
+          <h2 class="section__heading" data-reveal>
+            From <em>strangers</em><br/>to something<br/><em>real.</em>
+          </h2>
+          <div class="story__card story__card--year" data-reveal>
+            <p class="story__card-year">2025</p>
+            <p class="story__card-tag">The Before</p>
+            <p class="story__card-text">
+              A year of messages, laughs, late nights. 
+              We were "just friends" — the kind you think about more than you should.
+              I kept telling myself it was nothing special.
+              I was lying.
+            </p>
+          </div>
+        </div>
+
+        <div class="story__right">
+          <div class="story__card story__card--now" data-reveal>
+            <p class="story__card-year">2026</p>
+            <p class="story__card-tag">The After</p>
+            <p class="story__card-text">
+              One conversation. One moment of honesty.
+              And just like that, everything we'd been avoiding
+              became everything we wanted.
+              I don't regret a single second.
+            </p>
+          </div>
+          <div class="story__quote" data-reveal>
+            <blockquote>
+              "The best things start quietly — not with fireworks, but with a feeling you can't explain."
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ GALLERY ═══════════ -->
+  <section class="section gallery-section" id="gallery">
+    <div class="container">
+      <div class="section__label" data-reveal>Our Memories</div>
+      <h2 class="section__heading" data-reveal>
+        Moments I keep<br/><em>coming back to.</em>
+      </h2>
+      <p class="section__sub" data-reveal>
+        17 pictures. Each one a whole feeling.
+      </p>
+    </div>
+
+    <!-- Masonry gallery -->
+    <div class="gallery-grid" id="galleryGrid"></div>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+      <button class="lightbox__close" id="lightboxClose">✕</button>
+      <button class="lightbox__nav lightbox__nav--prev" id="lightboxPrev">‹</button>
+      <button class="lightbox__nav lightbox__nav--next" id="lightboxNext">›</button>
+      <div class="lightbox__img-wrap">
+        <img class="lightbox__img" id="lightboxImg" src="" alt="" />
+      </div>
+      <div class="lightbox__meta">
+        <p class="lightbox__caption" id="lightboxCaption"></p>
+        <span class="lightbox__count" id="lightboxCount"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ REASONS ═══════════ -->
+  <section class="section reasons" id="reasons">
+    <div class="container">
+      <div class="section__label" data-reveal>Why Her</div>
+      <h2 class="section__heading" data-reveal>
+        Things about you<br/>that <em>stay with me.</em>
+      </h2>
+    </div>
+
+    <div class="reasons__marquee" aria-hidden="true">
+      <div class="reasons__marquee-inner">
+        <span>your laugh ✦</span><span>the way you care ✦</span>
+        <span>your honesty ✦</span><span>how you listen ✦</span>
+        <span>your voice ✦</span><span>the small things ✦</span>
+        <span>your strength ✦</span><span>your kindness ✦</span>
+        <span>your laugh ✦</span><span>the way you care ✦</span>
+        <span>your honesty ✦</span><span>how you listen ✦</span>
+        <span>your voice ✦</span><span>the small things ✦</span>
+        <span>your strength ✦</span><span>your kindness ✦</span>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="reasons__grid" id="reasonsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════ TIMELINE ═══════════ -->
+  <section class="section timeline-section" id="timeline">
+    <div class="container">
+      <div class="section__label" data-reveal>Our First Month</div>
+      <h2 class="section__heading" data-reveal>
+        Moments that<br/><em>define us.</em>
+      </h2>
+    </div>
+
+    <div class="container">
+      <div class="timeline" id="timelineEl"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════ LETTER ═══════════ -->
+  <section class="section letter-section" id="letter">
+    <div class="container">
+      <div class="section__label" data-reveal>From Me</div>
+      <h2 class="section__heading" data-reveal>
+        A letter I<br/><em>mean every word of.</em>
+      </h2>
+
+      <div class="letter-card" data-reveal>
+        <div class="letter-card__deco">❝</div>
+        <p class="letter-card__greeting">To you,</p>
+        <div class="letter-card__body">
+          <p>
+            I've thought a lot about how to say this. 
+            About how to put into words what this last month has meant to me. 
+            And honestly — I don't think words are enough.
+          </p>
+          <p>
+            We spent a whole year talking, and I thought I knew you. 
+            But these past 30 days have shown me sides of you that make everything before feel like a prologue.
+          </p>
+          <p>
+            I know I'm far right now. I know we can't always be close. 
+            But distance doesn't change what this is. 
+            It doesn't change the way I feel when I see your name on my screen, 
+            or how your laugh still echoes even when you're not there.
+          </p>
+          <p>
+            I'm grateful for every meetup, every late night, every stupid argument, every quiet moment. 
+            All of it. Because all of it is us.
+          </p>
+          <p>
+            Happy one month. I hope there are hundreds more.
+          </p>
+        </div>
+        <p class="letter-card__sig">— Always yours, Babes 🌙</p>
+        <div class="letter-card__stamp">1<br/><small>Month</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ FINAL ═══════════ -->
+  <section class="final" id="final">
+    <div class="final__glow"></div>
+    <div class="final__content">
+      <p class="final__eyebrow" data-reveal>One month down</p>
+      <h2 class="final__title" data-reveal>Here's to<br/><em>forever.</em></h2>
+      <div class="final__heart" data-reveal>
+        <svg viewBox="0 0 100 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M50 85S5 55 5 27.5A22.5 22.5 0 0 1 50 15 22.5 22.5 0 0 1 95 27.5C95 55 50 85 50 85Z" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.08"/>
+        </svg>
+      </div>
+      <p class="final__names" data-reveal>Nabeel<span>✦</span> Pyarii Aroob</p><!-- ← Replace "Her" -->
+    </div>
+  </section>
+
+  <!-- ═══════════ FOOTER ═══════════ -->
+  <footer class="footer">
+    <p>Made with every feeling I couldn't say out loud. 🌙</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
